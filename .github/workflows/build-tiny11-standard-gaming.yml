@@ -169,7 +169,7 @@ jobs:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_BUILDS }}
         shell: pwsh
 
-      - name: Free disk space on C:
+      - name: Free disk space
         shell: pwsh
         run: |
           Write-Output "Freeing temp/cache files on C:..."
