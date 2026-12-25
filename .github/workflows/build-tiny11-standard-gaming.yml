@@ -169,6 +169,25 @@ jobs:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_BUILDS }}
         shell: pwsh
 
+      - name: Free disk space on C:
+        shell: pwsh
+        run: |
+          Write-Output "Freeing temp/cache files on C:..."
+          $targets = @(
+            "C:\Windows\Temp\*",
+            "C:\Windows\SoftwareDistribution\Download\*",
+            "C:\Windows\Logs\CBS\*",
+            "C:\Windows\LiveKernelReports\*",
+            "C:\ProgramData\Microsoft\Windows\WER\*",
+            "$env:RUNNER_TEMP\*",
+            "$env:LOCALAPPDATA\Temp\*"
+          )
+          foreach ($t in $targets) {
+            Get-ChildItem -Path $t -Recurse -Force -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
+          }
+          $d = Get-PSDrive C
+          Write-Output ("Free after cleanup: {0:N2} GB" -f ($d.Free / 1GB))
+
       - name: System information
         shell: pwsh
         run: |
